@@ -1,0 +1,552 @@
+<!doctype html><html lang="kk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="ozgeshifr — хабарламаны шифрлау, дешифрлау және email арқылы бөлісу студиясы."><title>ozgeshifr · Шифрлау студиясы</title><style>
+:root{color-scheme:light;--paper:#f8f5ed;--ink:#30243b;--accent:#9b4b35;--muted:#655e68;--line:#ded9d1}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font:16px/1.6 'Segoe UI',system-ui,sans-serif;background:var(--paper);color:var(--ink)}button,input,select,textarea{font:inherit}button,a,input,select,textarea{touch-action:manipulation}button{cursor:pointer}button:disabled{opacity:.45;cursor:default}header{background:var(--ink);color:white;border-bottom:3px solid #ba6948;padding:18px max(24px,5vw);display:flex;align-items:center;justify-content:space-between;gap:16px}header a{color:inherit;text-decoration:none}.brand{letter-spacing:.15em;font-size:20px;font-weight:800}.header-links{display:flex;gap:22px;font-size:14px}main{max-width:1350px;margin:auto;padding:45px 24px}h1{font-size:clamp(34px,5vw,66px);line-height:1.1;letter-spacing:-.045em;max-width:800px;margin:16px 0 24px}h2{font-size:26px;line-height:1.3;margin:0 0 14px}h3{font-size:19px;line-height:1.35;margin:12px 0}.intro{max-width:700px;color:var(--muted)}.eyebrow,.category{font-size:13px;font-weight:700;letter-spacing:.03em;color:var(--accent)}.catalogue{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:34px 0 55px}.cipher{display:flex;flex-direction:column;text-align:left;background:#fffefa;color:var(--ink);border:1px solid var(--line);border-radius:17px;padding:24px;min-height:245px;transition:border-color .15s,transform .15s}.cipher:hover{border-color:#ab879e;transform:translateY(-3px)}.cipher p{font-size:14px;color:var(--muted);margin:0 0 24px}.explore{margin-top:auto;border-top:1px solid var(--line);padding-top:13px;font-size:14px;font-weight:700}.panel{background:#fffefa;border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,34px);margin-bottom:24px;scroll-margin-top:20px}.row,.editors,#options{display:grid;grid-template-columns:1fr 1fr;gap:18px}.row{margin:20px 0}.editors{margin-top:24px}label{display:block;font-size:14px;font-weight:600}input,select,textarea{display:block;width:100%;border:1px solid #cfc6d3;border-radius:9px;background:white;color:var(--ink);padding:12px;margin-top:8px;min-width:0}textarea{resize:vertical;min-height:210px;line-height:1.7;font-family:ui-monospace,monospace}select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,#665771 50%),linear-gradient(135deg,#665771 50%,transparent 50%);background-position:calc(100% - 20px) 23px,calc(100% - 15px) 23px;background-size:5px 5px;background-repeat:no-repeat;padding-right:36px}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #9279ad;outline-offset:3px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}button.action,.file-label{padding:11px 17px;border:1px solid #cfc6d3;border-radius:9px;color:var(--ink);background:#f6f0f6;font-weight:600;font-size:14px}button.primary{background:var(--ink);color:white;border-color:var(--ink)}p{overflow-wrap:anywhere}.help{background:#f4edf5;border-left:3px solid #98799d;padding:14px 18px;border-radius:6px;color:#55485f;font-size:14px}.status{min-height:26px;color:#873e2e;font-weight:600;font-size:14px}.file-label{cursor:pointer;display:inline-block}.file-label input{position:absolute;width:1px;height:1px;padding:0;opacity:0}#visual{display:flex;gap:28px;flex-wrap:wrap;overflow:auto;margin-top:18px}#visual p{font-size:14px}table{border-collapse:collapse}td{border:1px solid #d6cbd8;min-width:35px;height:35px;padding:6px;text-align:center;font:14px ui-monospace,monospace;background:#fbf8fc}details{border-top:1px solid var(--line);padding-top:18px;margin-top:24px}summary{font-weight:600;cursor:pointer}details p,details li{font-size:14px;color:var(--muted)}code{background:#f1e8f2;padding:2px 5px;overflow-wrap:anywhere}.check{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin:16px 0}.check input{width:18px;height:18px;flex-shrink:0;margin:3px 0 0}footer{display:flex;gap:20px;justify-content:space-between;font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding:24px 0}a{color:#77456d}.narrow{max-width:560px}.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}@media(max-width:1000px){.catalogue{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:620px){main{padding:30px 16px}.catalogue,.row,.editors,#options{grid-template-columns:1fr}.cipher{min-height:180px}header{padding:16px}.header-links{gap:12px;font-size:13px}footer{flex-direction:column;gap:8px}h2{font-size:23px}}
+
+:root{color-scheme:dark;--paper:#0c131b;--ink:#eaf4ef;--accent:#8be1b5;--muted:#a3b6b0;--line:#293b42}
+body{font-family:Inter,'Segoe UI',system-ui,sans-serif;background:radial-gradient(ellipse at 85% 5%,#17382e 0,transparent 35%),#0c131b}
+header{background:#0c131bf2;border-bottom:1px solid #293b42;padding:22px max(24px,5vw)}
+.brand{letter-spacing:-.045em;font-size:25px;color:#a9f0c7}
+.header-links a{padding:6px 0;color:#c7d9d1}
+main{padding-top:64px}
+h1{font-size:clamp(44px,7vw,88px);letter-spacing:-.065em;margin:20px 0;line-height:1.02}
+.intro{max-width:660px;font-size:17px}
+.eyebrow{color:#a9f0c7;font-weight:500;letter-spacing:.12em}
+.catalogue{gap:14px;margin-top:46px}
+.cipher{background:linear-gradient(140deg,#18252b,#121e24);border:1px solid #2c3e44;border-radius:12px;padding:23px;min-height:240px;color:#eaf4ef;box-shadow:0 10px 22px #0001}
+.cipher:hover{border-color:#88dcb0;transform:translateY(-3px);background:#1b302d}
+.cipher h3{font-size:20px;letter-spacing:-.025em}
+.cipher .category{color:#90d6b3;font-size:12px;font-weight:600;letter-spacing:.06em}
+.explore{border-color:#2c3e44;color:#a9f0c7;font-weight:500}
+.panel{background:#131f26;border-color:#2c3e44;border-radius:16px;box-shadow:0 15px 40px #0001}
+.panel h2{letter-spacing:-.035em}
+input,select,textarea{background:#0b151c;color:#e8f5ec;border:1px solid #3b5058;border-radius:8px}
+textarea{min-height:240px;font-size:15px}
+select{background-image:linear-gradient(45deg,transparent 50%,#abd4bd 50%),linear-gradient(135deg,#abd4bd 50%,transparent 50%)}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline-color:#a9f0c7}
+button.action,.file-label{background:#20323a;border-color:#3c535b;color:#e4f4ed;border-radius:8px;padding:12px 17px}
+button.primary{background:#a9f0c7;border-color:#a9f0c7;color:#0b2519}
+button.action:hover:not(:disabled),.file-label:hover{filter:brightness(1.14)}
+.help{background:#1c302d;border-left-color:#a9f0c7;color:#c1dbce;padding:16px 18px}
+.status{color:#ffc7a8}
+td{background:#0e1c23;border-color:#3c535b;color:#cae9d8}
+code{background:#273e38;color:#b5f2cf}
+a{color:#a9f0c7}
+details{border-color:#34464c}
+footer{border-color:#293b42}
+@media(max-width:620px){main{padding-top:36px}.brand{font-size:21px}.header-links{font-size:12px;gap:10px}.intro{font-size:16px}.catalogue{margin-top:30px}.cipher{min-height:180px}}
+</style></head><body><header><a href="#" class="brand">ozgeshifr.</a><nav class="header-links"><a href="#catalogue">Шифрлар</a><a href="#workspace">Зертхана</a><a href="#emailPanel">Email</a></nav></header><main>
+<div class="eyebrow">ШИФРЛАУ СТУДИЯСЫ</div><h1>Құпияны<br>өзің басқар.</h1><p class="intro">Шифрды таңдап, хабарлама мен кілтті енгізіңіз. Нәтижені кері ашып тексеріңіз немесе досыңызға email арқылы жіберіңіз.</p>
+<div class="catalogue" id="catalogue"></div>
+<section class="panel" id="workspace"><h2 id="title">Зертхана</h2><p id="description"></p><div class="row"><label>Шифр<select id="algorithm"></select></label><label>Әліпби<select id="alphabet"><option value="kz">Қазақша · 42 әріп</option><option value="ru">Русский · 33 буквы</option><option value="latin">Latin · 26 letters</option></select></label></div>
+<div class="row"><label>Әрекет<select id="mode"><option value="encrypt">Шифрлау</option><option value="decrypt">Дешифрлау</option></select></label><div class="actions"><button class="action" id="example">Мысал енгізу</button><label class="file-label">ozgeshifr файлын ашу<input type="file" id="import" accept=".json,application/json"></label></div></div>
+<div id="options"></div><p class="help" id="help"></p><div class="editors"><label>Хабарлама<textarea id="input" spellcheck="false" placeholder="Хабарламаны осы жерге енгізіңіз…"></textarea></label><label>Нәтиже<textarea id="output" readonly spellcheck="false" placeholder="Нәтиже осы жерде шығады…"></textarea></label></div>
+<div class="actions"><button class="action primary" id="run">Орындау</button><button class="action" id="swap" disabled>Кері әрекет</button><button class="action" id="copy" disabled>Көшіру</button><button class="action" id="txt" disabled>TXT сақтау</button><button class="action" id="packet" disabled>ozgeshifr файлын сақтау</button><button class="action" id="clear">Тазалау</button></div>
+<p class="status" id="status" role="status"></p><div id="visual"></div>
+</section>
+<section class="panel" id="emailPanel"><h2>Досыңызға жіберіңіз</h2><p class="intro">Алдымен хабарламаны өңдеңіз. Хатқа соңғы нәтиже, алгоритм мен әліпби туралы ақпарат қосылады. Алушы кілтті енгізіп, мәтінді кері аша алады.</p>
+<label class="narrow">Алушының email мекенжайы<input id="email" type="email" autocomplete="email" placeholder="friend@example.com" maxlength="254"></label>
+<label class="check"><input type="checkbox" id="includeKey"><span>Кілтті немесе парольді хатқа және ozgeshifr файлына қосу. Бір хатта кілт те болса, сол хатты көрген адам хабарламаны аша алады.</span></label>
+<div class="actions"><button class="action primary" id="send" disabled>Email жіберу</button><button class="action" id="mail" disabled>Поштада хат дайындау</button><button class="action" id="eml" disabled>Хатты EML ретінде сақтау</button></div><p class="status" id="emailStatus" role="status"></p>
+<details><summary>Тікелей email жіберуді баптау</summary><p>EmailJS аккаунтыңызда пошта қызметін жалғаңыз. Үлгіде алушы өрісін <code>{{to_email}}</code>, тақырыпты <code>{{subject}}</code>, хат мәтінін <code>{{message}}</code> етіп қойыңыз. Үлгі мәтінінде айнымалылардың қос жақшасын қолданыңыз. Сайт доменін EmailJS рұқсат тізіміне қосыңыз.</p><p>Төмендегі үш мәнді EmailJS панелінен көшіріңіз. Public Key — жария кілт. Поштаңыздың паролін бұл өрістерге енгізбеңіз. Баптау осы браузерде сақталады.</p>
+<div class="row"><label>Service ID<input id="service" placeholder="service_..." autocomplete="off"></label><label>Template ID<input id="template" placeholder="template_..." autocomplete="off"></label></div><label class="narrow">Public Key<input id="publicKey" autocomplete="off"></label><div class="actions"><button class="action" id="saveSettings">Баптауды сақтау</button></div><p id="settingsStatus" role="status"></p><a href="https://www.emailjs.com/docs/rest-api/send/" target="_blank" rel="noopener">EmailJS нұсқаулығы</a></details>
+<details><summary>Досым хабарламаны қалай ашады?</summary><ol><li>Сайт сілтемесін немесе төмендегі HTML файлын досыңызға беріңіз. Сілтеме кіруді сұраса, HTML файлын қолдануға болады.</li><li>Нәтижені хатпен жіберіңіз. Кілтті бөлек беріңіз немесе «Кілтті хатқа қосу» белгісін таңдаңыз.</li><li>Досыңыз сол алгоритмді, әліпбиді және «Дешифрлау» әрекетін таңдап, хабарлама мен кілтті енгізеді.</li><li>ozgeshifr JSON файлын жіберсеңіз, досыңыз оны «ozgeshifr файлын ашу» арқылы жүктей алады.</li></ol></details>
+</section><div class="actions"><button class="action" id="source">Сайттың HTML кодын жүктеу</button></div><footer><strong>ozgeshifr. / Шифрлау студиясы</strong><span>Классикалық шифрлар — оқу үшін. Парольмен шифрлау үшін AES таңдаңыз.</span></footer></main>
+<script>
+'use strict';
+const Alphabets = {
+ latin: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
+ ru: 'АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ',
+ kz: 'АӘБВГҒДЕЁЖЗИЙКҚЛМНҢОӨПРСТУҰҮФХҺЦЧШЩЪЫІЬЭЮЯ'
+};
+const modulo = (value, size) => ((value % size) + size) % size;
+function integer(value, label, min = -1000000, max = 1000000) {
+ if (!/^[+-]?\d+$/.test(String(value).trim())) throw Error(label + ' — бүтін сан болуы керек.');
+ const parsed = Number(value);
+ if (!Number.isSafeInteger(parsed) || parsed < min || parsed > max) throw Error(label + ' мәні ' + min + '–' + max + ' аралығында болуы керек.');
+ return parsed;
+}
+function keyLetters(key, alphabet) {
+ const letters = key.toUpperCase().replace(/\s/g, '');
+ if (!letters || [...letters].some(c => !alphabet.includes(c))) throw Error('Кілтті таңдалған әліпбидің әріптерімен енгізіңіз.');
+ if (letters.length > 100) throw Error('Кілт 100 әріптен аспауы керек.');
+ return letters;
+}
+function substitution(text, alphabet, transform) {
+ let index = 0;
+ return [...text.toUpperCase()].map(c => {
+  const position = alphabet.indexOf(c);
+  return position < 0 ? c : alphabet[modulo(transform(position, index++), alphabet.length)];
+ }).join('');
+}
+function keyed(key, alphabet) {
+ return [...new Set(keyLetters(key, alphabet) + alphabet)].join('');
+}
+function letterOrder(key, alphabet) {
+ return [...key].map((letter, index) => index).sort((a,b) => alphabet.indexOf(key[a]) - alphabet.indexOf(key[b]) || a-b);
+}
+function permutation(value) {
+ const parts = value.trim().split(/[\s,;]+/);
+ const numbers = parts.map(part => integer(part, 'Орын нөмірі', 1, 100));
+ if (!numbers.length || numbers.length > 100 || new Set(numbers).size !== numbers.length || Math.max(...numbers) !== numbers.length) throw Error('Кілт 1-ден n-ге дейінгі сандардың қайталанбайтын реті болуы керек. Мысалы, 3 1 2.');
+ return numbers.map(number => number - 1);
+}
+function columnar(text, order, decrypt) {
+ const data = [...text], columns = order.length;
+ const rows = Math.ceil(data.length / columns);
+ const output = [];
+ if (!decrypt) {
+  for (const col of order) for (let row=0; row<rows; row++) {
+   const position = row*columns+col;
+   if (position < data.length) output.push(data[position]);
+  }
+ } else {
+  let offset=0;
+  for (const col of order) for (let row=0; row<rows; row++) {
+   const position=row*columns+col;
+   if(position<data.length) output[position]=data[offset++];
+  }
+ }
+ return output.join('');
+}
+function readLength(text, blockSize) {
+ const match = /^(0|[1-9]\d*):/.exec(text);
+ if (!match) throw Error('Шифрмәтінді ұзындық префиксімен бірге енгізіңіз. Мысалы, 5:...');
+ const length=Number(match[1]), body=[...text.slice(match[0].length)];
+ if (!Number.isSafeInteger(length) || length > body.length || body.length % blockSize || body.length-length >= blockSize) throw Error('Шифрмәтіннің ұзындығы немесе префиксі қате.');
+ return {length,body};
+}
+function blockPermutation(text, order, decrypt) {
+ let length, data;
+ if(decrypt) ({length,body:data}=readLength(text,order.length));
+ else {data=[...text];length=data.length;while(data.length%order.length)data.push(' ');}
+ const output=[];
+ for(let base=0;base<data.length;base+=order.length) {
+  for(let index=0;index<order.length;index++) {
+   if(decrypt) output[base+order[index]]=data[base+index];
+   else output[base+index]=data[base+order[index]];
+  }
+ }
+ return decrypt?output.slice(0,length).join(''):length+':'+output.join('');
+}
+function doubleTranspose(text, colKey, rowKey, decrypt) {
+ const cols=permutation(colKey), rows=permutation(rowKey), order=[];
+ for(const row of rows)for(const col of cols)order.push(row*cols.length+col);
+ return blockPermutation(text, order, decrypt);
+}
+function magicSquare(size) {
+ if(size===4)return [16,2,3,13,5,11,10,8,9,7,6,12,4,14,15,1];
+ const result=Array(size*size).fill(0);
+ if(size%2) {
+  let row=0,col=Math.floor(size/2);
+  for(let number=1;number<=size*size;number++){
+   result[row*size+col]=number;
+   const nextRow=modulo(row-1,size),nextCol=(col+1)%size;
+   if(result[nextRow*size+nextCol])row=(row+1)%size;
+   else {row=nextRow;col=nextCol;}
+  }
+ } else if(size%4===0) {
+  for(let row=0;row<size;row++)for(let col=0;col<size;col++){
+   const number=row*size+col+1;
+   result[number-1]=(row%4===col%4 || row%4+col%4===3)?size*size+1-number:number;
+  }
+ } else {
+  const half=size/2, small=magicSquare(half), area=half*half, width=(half-1)/2;
+  for(let row=0;row<half;row++)for(let col=0;col<half;col++){
+   const number=small[row*half+col];
+   result[row*size+col]=number;
+   result[row*size+col+half]=number+2*area;
+   result[(row+half)*size+col]=number+3*area;
+   result[(row+half)*size+col+half]=number+area;
+  }
+  const swap=(row,col)=>{
+   const top=row*size+col,bottom=(row+half)*size+col;
+   [result[top],result[bottom]]=[result[bottom],result[top]];
+  };
+  for(let row=0;row<half;row++){
+   for(let col=0;col<width;col++)swap(row,col);
+   for(let col=size-width+1;col<size;col++)swap(row,col);
+  }
+  swap(width,0);swap(width,width);
+ }
+ return result;
+}
+function gridAlphabet(alphabet) {
+ if(alphabet===Alphabets.latin)return alphabet.replace('J','');
+ if(alphabet===Alphabets.ru)return alphabet+'012';
+ return alphabet;
+}
+function grid(key, alphabet) {
+ const base=gridAlphabet(alphabet), columns=alphabet===Alphabets.latin?5:alphabet===Alphabets.ru?6:7;
+ const normalized=alphabet===Alphabets.latin?key.toUpperCase().replaceAll('J','I'):key.toUpperCase();
+ const characters=[...keyed(normalized,base)];
+ return {characters,columns,rows:characters.length/columns};
+}
+function gridText(text, alphabet, decrypt=false) {
+ const base=gridAlphabet(alphabet);
+ const normalized=text.toUpperCase().replace(/\s/g,'');
+ const letters=alphabet===Alphabets.latin?normalized.replaceAll('J','I'):normalized;
+ if([...letters].some(letter=>!base.includes(letter)))throw Error('Кестелік шифр үшін тек таңдалған әліпбидегі әріптерді енгізіңіз. Тыныс белгілерін алып тастаңыз.');
+ if(decrypt&&letters.length%2)throw Error('Биграммалық шифрмәтінде әріптер саны жұп болуы керек.');
+ return letters;
+}
+function pairCipher(text, key, key2, alphabet, decrypt, twoSquare) {
+ const left=grid(key,alphabet), right=twoSquare?grid(key2,alphabet):left;
+ const raw=gridText(text,alphabet,decrypt), pairs=[];
+ const filler=alphabet===Alphabets.latin?'X':'Х';
+ const alternate=alphabet===Alphabets.latin?'Q':'Ф';
+ for(let index=0;index<raw.length;){
+  const first=raw[index++];let second=raw[index];
+  if(!decrypt&&(!second||(!twoSquare&&first===second)))second=first===filler?alternate:filler;
+  else index++;
+  pairs.push([first,second]);
+ }
+ let output='';
+ for(const [first,second] of pairs) {
+  // Horizontal two-square ciphertext is read from the right square first.
+  const firstGrid=twoSquare&&decrypt?right:left;
+  const secondGrid=twoSquare&&decrypt?left:right;
+  const a=firstGrid.characters.indexOf(first),b=secondGrid.characters.indexOf(second);
+  const ar=Math.floor(a/left.columns),ac=a%left.columns,br=Math.floor(b/left.columns),bc=b%left.columns;
+  if(twoSquare){
+   const firstResult=secondGrid.characters[ar*left.columns+bc];
+   const secondResult=firstGrid.characters[br*left.columns+ac];
+   output+=firstResult+secondResult;
+  } else if(ar===br){
+   const shift=decrypt?-1:1;
+   output+=left.characters[ar*left.columns+modulo(ac+shift,left.columns)]+left.characters[br*left.columns+modulo(bc+shift,left.columns)];
+  } else if(ac===bc){
+   const shift=decrypt?-1:1;
+   output+=left.characters[modulo(ar+shift,left.rows)*left.columns+ac]+left.characters[modulo(br+shift,left.rows)*left.columns+bc];
+  } else output+=left.characters[ar*left.columns+bc]+left.characters[br*left.columns+ac];
+ }
+ return output;
+}
+function polybius(text, alphabet, decrypt) {
+ const base=gridAlphabet(alphabet), columns=alphabet===Alphabets.latin?5:alphabet===Alphabets.ru?6:7;
+ if(!decrypt)return [...text.toUpperCase()].map(letter=>{
+  if(alphabet===Alphabets.latin&&letter==='J')letter='I';
+  const index=base.indexOf(letter);
+  return index<0?'~'+letter.codePointAt(0).toString(16):(Math.floor(index/columns)+1)+''+(index%columns+1);
+ }).join(' ');
+ return text.trim().split(/\s+/).filter(Boolean).map(token=>{
+  if(/^~[0-9a-f]{1,6}$/i.test(token)){
+   const number=parseInt(token.slice(1),16);
+   if(number>0x10ffff||(number>=0xd800&&number<=0xdfff))throw Error('Unicode коды қате.');
+   return String.fromCodePoint(number);
+  }
+  if(!/^[1-9][1-9]$/.test(token))throw Error('Координаталарды бос орынмен бөліңіз. Мысалы, 11 12.');
+  const row=Number(token[0])-1,col=Number(token[1])-1,index=row*columns+col;
+  if(col>=columns||index>=base.length)throw Error('Координата кесте шегінен тыс.');
+  return base[index];
+ }).join('');
+}
+function trisemus(text, key, alphabet, decrypt) {
+ const table=grid(key,alphabet), mapping=new Map(), step=decrypt?-1:1;
+ for(let col=0;col<table.columns;col++){
+  const column=[];
+  for(let row=0;row<table.rows;row++)column.push(table.characters[row*table.columns+col]);
+  column.forEach((letter,index)=>mapping.set(letter,column[modulo(index+step,column.length)]));
+ }
+ let raw=text.toUpperCase();
+ if(alphabet===Alphabets.latin)raw=raw.replaceAll('J','I');
+ return [...raw].map(letter=>mapping.get(letter)??letter).join('');
+}
+function classical(id,text,alphabet,options,decrypt) {
+ const sign=decrypt?-1:1, size=alphabet.length;
+ switch(id){
+ case 'simple': {
+  const columns=integer(options.columns,'Баған саны',1,100);
+  return columnar(text,Array.from({length:columns},(_,i)=>i),decrypt);
+ }
+ case 'columnar': {
+  const key=keyLetters(options.key,alphabet);
+  return columnar(text,letterOrder(key,alphabet),decrypt);
+ }
+ case 'double':return doubleTranspose(text,options.colKey,options.rowKey,decrypt);
+ case 'magic': {
+  const size=integer(options.size,'Шаршы өлшемі',3,8);
+  return blockPermutation(text,magicSquare(size).map(number=>number-1),decrypt);
+ }
+ case 'polybius':return polybius(text,alphabet,decrypt);
+ case 'trisemus':return trisemus(text,options.key,alphabet,decrypt);
+ case 'caesar': {
+  const shift=modulo(integer(options.shift,'Ығысу'),size);
+  return substitution(text,alphabet,value=>value+sign*shift);
+ }
+ case 'vigenere': {
+  const key=keyLetters(options.key,alphabet);
+  return substitution(text,alphabet,(value,index)=>value+sign*alphabet.indexOf(key[index%key.length]));
+ }
+ case 'gronsfeld': {
+  if(!/^\d{1,100}$/.test(options.digits))throw Error('Кілттік тізбек 1–100 цифрдан тұруы керек.');
+  return substitution(text,alphabet,(value,index)=>value+sign*Number(options.digits[index%options.digits.length]));
+ }
+ case 'wheatstone':return pairCipher(text,options.key,options.key2,alphabet,decrypt,true);
+ case 'playfair':return pairCipher(text,options.key,'',alphabet,decrypt,false);
+ case 'affine': {
+  const a=modulo(integer(options.a,'a'),size),b=modulo(integer(options.b,'b'),size);
+  const inverse=Array.from({length:size},(_,i)=>i).find(i=>modulo(i*a,size)===1);
+  if(inverse===undefined)throw Error('a және '+size+' өзара жай болуы керек. Мысалы, a=5.');
+  return substitution(text,alphabet,value=>decrypt?inverse*(value-b):a*value+b);
+ }
+ case 'substitution': {
+  const replacement=keyed(options.key,alphabet),from=decrypt?replacement:alphabet,to=decrypt?alphabet:replacement;
+  return [...text.toUpperCase()].map(letter=>from.includes(letter)?to[from.indexOf(letter)]:letter).join('');
+ }
+ default:throw Error('Белгісіз алгоритм.');
+ }
+}
+function toBase64(bytes) {
+ let output='';
+ for(let index=0;index<bytes.length;index+=8192)output+=String.fromCharCode(...bytes.subarray(index,index+8192));
+ return btoa(output);
+}
+async function aes(text,password,decrypt) {
+ if(!password.trim())throw Error('Парольді енгізіңіз.');
+ if(!globalThis.crypto?.subtle)throw Error('AES үшін HTTPS мекенжайын немесе localhost қолданыңыз.');
+ const encoder=new TextEncoder();
+ let salt,iv,data;
+ if(decrypt){
+  if(!/^(?:TG1|CL1)\.[A-Za-z0-9+/]+={0,2}$/.test(text.trim()))throw Error('TG1. басталатын толық AES шифрмәтінін енгізіңіз.');
+  let bytes;
+  try{bytes=Uint8Array.from(atob(text.trim().slice(4)),c=>c.charCodeAt(0));}catch{throw Error('AES шифрмәтіні бүлінген.');}
+  if(bytes.length<44)throw Error('AES шифрмәтіні тым қысқа.');
+  salt=bytes.slice(0,16);iv=bytes.slice(16,28);data=bytes.slice(28);
+ }else{
+  salt=crypto.getRandomValues(new Uint8Array(16));iv=crypto.getRandomValues(new Uint8Array(12));data=encoder.encode(text);
+ }
+ const material=await crypto.subtle.importKey('raw',encoder.encode(password),'PBKDF2',false,['deriveKey']);
+ const key=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',iterations:600000,salt},material,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+ if(decrypt){
+  try{return new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(await crypto.subtle.decrypt({name:'AES-GCM',iv},key,data));}
+  catch{throw Error('Пароль қате немесе шифрмәтін бүлінген.');}
+ }
+ const encrypted=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},key,data));
+ const packet=new Uint8Array(28+encrypted.length);packet.set(salt);packet.set(iv,16);packet.set(encrypted,28);
+ return 'TG1.'+toBase64(packet);
+}
+if(typeof module!=='undefined')module.exports={Alphabets,classical,magicSquare,pairCipher,gridText,grid,aes};
+
+const Definitions=[
+ ['simple','Дара орын ауыстыру','ОРЫН АУЫСТЫРУ','Мәтін жолмен жазылып, бағанмен оқылады.',[['columns','Баған саны','number','4']]],
+ ['columnar','Кілттік сөз бойынша орын ауыстыру','ОРЫН АУЫСТЫРУ','Бағандар кілт әріптерінің әліпбидегі ретімен оқылады.',[['key','Кілттік сөз','text','КІЛТ']]],
+ ['double','Қосарланған орын ауыстыру','ОРЫН АУЫСТЫРУ','Әр блоктың бағандары, содан кейін жолдары кілт ретімен оқылады.',[['colKey','Баған кілті — оқу реті','text','3 1 2'],['rowKey','Жол кілті — оқу реті','text','2 1']]],
+ ['magic','Сиқырлы шаршы','ОРЫН АУЫСТЫРУ','3×3–8×8 сиқырлы шаршыдағы нөмірлер мәтіннің орнын анықтайды.',[['size','Шаршы өлшемі','number','4']]],
+ ['polybius','Полибий шаршысы','АЛМАСТЫРУ','Әріп жол және баған координаталарымен беріледі.',[]],
+ ['trisemus','Трисемус кестесі','АЛМАСТЫРУ','Әріп кілттік кестедегі төменгі жолдың әрпімен алмастырылады.',[['key','Кілттік сөз','text','КІЛТ']]],
+ ['caesar','Цезарь алгоритмі','АЛМАСТЫРУ','E(x) = (x + k) mod m. Кері ашқанда ығысу шегеріледі.',[['shift','Кілт — ығысу','number','3']]],
+ ['vigenere','Виженер шифры','АЛМАСТЫРУ','Кілт әріптері хабарлама бойымен қайталанады.',[['key','Кілттік сөз','text','КІЛТ']]],
+ ['gronsfeld','Гронсфельд шифры','АЛМАСТЫРУ','Кілт цифрлары әріптің жылжу шамасын анықтайды.',[['digits','Кілттік тізбек','text','31415']]],
+ ['wheatstone','Уитстонның қосарланған шифры','БИГРАММАЛЫҚ','Екі көлденең кесте және тіктөртбұрыш ережесі қолданылады.',[['key','Бірінші кілт','text','КІЛТ'],['key2','Екінші кілт','text','ҚҰПИЯ']]],
+ ['playfair','Плейфер шифры','БИГРАММАЛЫҚ','Әріп жұптары жол, баған және тіктөртбұрыш ережесімен түрленеді.',[['key','Кілттік сөз','text','КІЛТ']]],
+ ['affine','Аффиндік шифр','АЛМАСТЫРУ','E(x) = (ax + b) mod m. ЕҮОБ(a,m) = 1 болуы тиіс.',[['a','Кілт a','number','5'],['b','Кілт b','number','3']]],
+ ['substitution','Қарапайым алмастыру','АЛМАСТЫРУ','Кілттік сөз әліпбидің жаңа ретін құрады.',[['key','Кілттік сөз','text','КІЛТ']]],
+ ['aes','AES-256-GCM','ПАРОЛЬМЕН ШИФРЛАУ','Кез келген мәтін парольмен шифрланады. Әр нәтиже үшін кездейсоқ тұз және IV жасалады.',[['password','Пароль','password','']]]
+].map(([id,name,category,description,fields])=>({id,name,category,description,fields}));
+const $=id=>document.getElementById(id);
+const viewSource=document.documentElement.outerHTML;
+let current='caesar',snapshot=null,busy=false;
+const def=()=>Definitions.find(item=>item.id===current);
+function invalidate(){
+ snapshot=null;$('output').value='';$('status').textContent='';
+ for(const id of ['copy','swap','txt','packet','mail','send','eml'])$(id).disabled=true;
+ $('emailStatus').textContent='';
+}
+function fieldValues(){
+ return Object.fromEntries(def().fields.map(([name])=>[name,$('field_'+name).value]));
+}
+function appendTable(title,values,columns){
+ const section=document.createElement('section'),heading=document.createElement('p'),table=document.createElement('table'),body=document.createElement('tbody');
+ heading.textContent=title;section.append(heading);
+ for(let index=0;index<values.length;index+=columns){
+  const row=document.createElement('tr');
+  values.slice(index,index+columns).forEach(value=>{const cell=document.createElement('td');cell.textContent=value;row.append(cell);});
+  body.append(row);
+ }
+ table.append(body);section.append(table);$('visual').append(section);
+}
+function showVisual(options=fieldValues()){
+ $('visual').replaceChildren();
+ const alphabet=Alphabets[$('alphabet').value];
+ try{
+  if(current==='magic'){
+   const size=integer(options.size,'Өлшем',3,8),square=magicSquare(size);
+   appendTable('Сиқырлы шаршы · әр жолдың, бағанның және диагональдың қосындысы '+size*(size*size+1)/2,square,size);
+  }else if(['playfair','wheatstone','trisemus','polybius'].includes(current)){
+   const keys=current==='polybius'?['A']:current==='wheatstone'?[options.key,options.key2]:[options.key];
+   keys.forEach((key,index)=>{
+    const table=current==='polybius'?grid(gridAlphabet(alphabet)[0],alphabet):grid(key,alphabet);
+    appendTable((current==='wheatstone'?(index+1)+'-кесте':'Әріптер кестесі')+' · '+table.rows+'×'+table.columns,table.characters,table.columns);
+   });
+  }else if(['vigenere','gronsfeld'].includes(current)){
+   const values=current==='vigenere'?keyLetters(options.key,alphabet):options.digits;
+   const text=[...$('input').value.toUpperCase()].filter(letter=>alphabet.includes(letter));
+   const chain=text.map((_,index)=>values[index%values.length]).join('');
+   const line=document.createElement('p');line.textContent='Кілттік тізбек · '+(chain||'Хабарламаны енгізіңіз');$('visual').append(line);
+  }
+ }catch(error){const line=document.createElement('p');line.textContent=error.message;$('visual').append(line);}
+}
+function render(){
+ const definition=def();
+ $('algorithm').value=current;
+ $('title').textContent=definition.name;$('description').textContent=definition.description;
+ $('options').replaceChildren();
+ definition.fields.forEach(([name,label,type,value])=>{
+  const wrapper=document.createElement('label');wrapper.textContent=label;
+  const input=document.createElement('input');input.id='field_'+name;input.type=type;
+  if(name==='size'){input.min=3;input.max=8;}
+  if(name==='columns'){input.min=1;input.max=100;}
+  if(name==='digits')input.inputMode='numeric';
+  const defaults=$('alphabet').value==='latin'?{key:'KEYWORD',key2:'SECRET'}:$('alphabet').value==='ru'?{key:'КЛЮЧ',key2:'СЕКРЕТ'}:{key:'КІЛТ',key2:'ҚҰПИЯ'};
+  input.value=defaults[name]??value;input.autocomplete='off';input.spellcheck=false;
+  input.addEventListener('input',()=>{invalidate();showVisual();});wrapper.append(input);$('options').append(wrapper);
+ });
+ let help='Әріптер бас әріпке ауысады. Таңдалған әліпбидегі әріптер түрленеді, өзге таңбалар сақталады.';
+ if(['simple','columnar','double','magic','aes'].includes(current))help='Хабарламаның регистрі, бос орындары, тыныс белгілері және эмодзилері сақталады.';
+ if(['double','magic'].includes(current))help+=' Ұзындық префиксін, соның ішінде соңғы бос орындарды толық көшіріңіз.';
+ if(['playfair','wheatstone'].includes(current))help='Тек таңдалған әліпбидегі әріптер қабылданады. Бос орындар алынып, регистр бас әріпке ауысады. Latin — 5×5, J=I. Русский — 6×6, қосымша 0,1,2. Қазақша — 6×7. Соңғы толтырғыш сақталады.';
+ if(current==='playfair')help+=' Бір жұптағы қайталанған әріптер X/Х немесе Q/Ф арқылы бөлінеді. Толтырғыштарды тек түпнұсқамен салыстырып өшіріңіз.';
+ if(current==='wheatstone')help+=' Нәтиженің бірінші әрпі оң кестеден, екіншісі сол кестеден алынады. Бір жолда жұп кері жазылады.';
+ if(current==='polybius')help='Әріп жол-баған координатасымен беріледі. Latin — 5×5, J=I. Өзге таңбалар ~Unicode түрінде сақталады. Дешифрлау үшін барлық токендерді көшіріңіз.';
+ if(current==='trisemus')help='Әріп кестенің төменгі жолына ауысады, соңғы жолдан бірінші жолға өтеді. Latin — 5×5, J=I. Русский — 6×6, 0,1,2 қосылады. Қазақша — 6×7.';
+ $('help').textContent=help;$('alphabet').disabled=current==='aes';
+ invalidate();showVisual();
+}
+function choose(id){
+ current=id;render();$('workspace').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function saveFile(name,content,type){
+ const url=URL.createObjectURL(new Blob([content],{type}));
+ const link=document.createElement('a');link.href=url;link.download=name;link.click();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function assertSnapshot(){
+ if(!snapshot)throw Error('Алдымен хабарламаны өңдеңіз.');
+}
+function payload(){
+ assertSnapshot();
+ const settings=$('includeKey').checked?snapshot.options:{};
+ return {format:'ozgeshifr',version:1,algorithm:snapshot.algorithm,alphabet:snapshot.alphabet,operation:snapshot.decrypt?'encrypt':'decrypt',settings,text:snapshot.result};
+}
+function emailContent(){
+ assertSnapshot();
+ const definition=Definitions.find(item=>item.id===snapshot.algorithm);
+ const lines=['ozgeshifr · '+definition.name,'Әліпби · '+$('alphabet').selectedOptions[0].text,'Нәтиже · '+(snapshot.decrypt?'ашылған мәтін':'шифрмәтін'),''];
+ if($('includeKey').checked)for(const [name,label] of definition.fields)lines.push(label+' · '+snapshot.options[name]);
+ lines.push('','----- ХАБАРЛАМА БАСТАЛДЫ -----',snapshot.result,'----- ХАБАРЛАМА АЯҚТАЛДЫ -----','','Алушыға нұсқаулық','ozgeshifr сайтын немесе қоса берілген index.html файлын ашыңыз. Осы алгоритм мен әліпбиді таңдаңыз. Хабарламаны толық көшіріп, кілтті енгізіңіз. '+(snapshot.decrypt?'Қажет болса шифрлау режимін таңдаңыз.':'Дешифрлау батырмасын басыңыз.'),'Блоктық шифрдағы сандық префикс пен соңғы бос орындарды сақтаңыз. Параметрлерді дәл көшіру үшін .tamga.json файлын тіркеуге болады.');
+ return lines.join('\n');
+}
+function emailAddress(){
+ if(!$('email').value.trim()||!$('email').checkValidity())throw Error('Алушының дұрыс email мекенжайын енгізіңіз.');
+ return $('email').value.trim();
+}
+function emailAction(action){
+ try{action();}catch(error){$('emailStatus').textContent=error.message;}
+}
+async function run(){
+ if(busy)return;
+ const text=$('input').value,algorithm=current,alphabet=$('alphabet').value,options=fieldValues(),decrypt=$('mode').value==='decrypt';
+ invalidate();
+ if(!text.length){$('status').textContent='Хабарламаны енгізіңіз.';return;}
+ if([...text].length>100000){$('status').textContent='Хабарлама 100 000 таңбадан аспауы керек.';return;}
+ busy=true;$('run').disabled=true;$('status').textContent='Өңделуде…';
+ try{
+  const result=algorithm==='aes'?await aes(text,options.password,decrypt):classical(algorithm,text,Alphabets[alphabet],options,decrypt);
+  if(current!==algorithm||$('input').value!==text||$('alphabet').value!==alphabet||$('mode').value!==(decrypt?'decrypt':'encrypt')||JSON.stringify(options)!==JSON.stringify(fieldValues()))return;
+  snapshot={algorithm,alphabet,options,decrypt,result};
+  $('output').value=result;$('status').textContent=(decrypt?'Дешифрлау':'Шифрлау')+' аяқталды · '+[...result].length+' таңба.';
+  for(const id of ['copy','swap','txt','packet','mail','send','eml'])$(id).disabled=false;
+  showVisual(options);
+ }catch(error){$('status').textContent=error.message;}
+ finally{busy=false;$('run').disabled=false;}
+}
+$('algorithm').replaceChildren(...Definitions.map(definition=>{const option=document.createElement('option');option.value=definition.id;option.textContent=definition.name;return option;}));
+Definitions.forEach(definition=>{
+ const button=document.createElement('button');button.className='cipher';
+ const category=document.createElement('span');category.className='category';category.textContent=definition.category;
+ const heading=document.createElement('h3');heading.textContent=definition.name;
+ const description=document.createElement('p');description.textContent=definition.description;
+ const action=document.createElement('span');action.className='explore';action.textContent='Зерттеу';
+ button.append(category,heading,description,action);button.onclick=()=>choose(definition.id);$('catalogue').append(button);
+});
+$('algorithm').onchange=()=>choose($('algorithm').value);
+$('alphabet').onchange=render;
+$('input').oninput=()=>{invalidate();showVisual();};
+$('mode').onchange=invalidate;
+$('run').onclick=run;
+$('example').onclick=()=>{
+ const latin=$('alphabet').value==='latin',ru=$('alphabet').value==='ru';
+ $('input').value=['polybius','playfair','wheatstone','trisemus'].includes(current)?(latin?'HIDE THE GOLD':ru?'ПРИВЕТ МИР':'СӘЛЕМ ӘЛЕМ'):(latin?'Hello, World! 🌍':ru?'Привет, мир! 🌍':'Сәлем, әлем! 🌍');
+ $('mode').value='encrypt';invalidate();showVisual();
+};
+$('swap').onclick=()=>{
+ if(!snapshot)return;
+ const value=snapshot.result,decrypt=!snapshot.decrypt;
+ $('input').value=value;$('mode').value=decrypt?'decrypt':'encrypt';invalidate();showVisual();
+};
+$('clear').onclick=()=>{$('input').value='';invalidate();showVisual();};
+$('copy').onclick=async()=>{
+ try{assertSnapshot();await navigator.clipboard.writeText(snapshot.result);$('status').textContent='Нәтиже көшірілді.';}
+ catch{if(snapshot){$('output').focus();$('output').select();$('status').textContent='Мәтін белгіленді. Ctrl+C немесе ⌘C басыңыз.';}}
+};
+$('txt').onclick=()=>{if(snapshot)saveFile('ozgeshifr-result.txt',snapshot.result,'text/plain;charset=utf-8');};
+$('packet').onclick=()=>emailAction(()=>saveFile('message.ozgeshifr.json',JSON.stringify(payload(),null,2),'application/json'));
+$('source').onclick=()=>saveFile('index.html','<!doctype html>\n'+viewSource,'text/html;charset=utf-8');
+$('import').onchange=async()=>{
+ try{
+  const file=$('import').files[0];if(!file)return;
+  if(file.size>2000000)throw Error('Файл 2 МБ-тан аспауы керек.');
+  const packet=JSON.parse(await file.text());
+  if(!['ozgeshifr','TAMGA'].includes(packet.format)||packet.version!==1||!Definitions.some(item=>item.id===packet.algorithm)||!Alphabets[packet.alphabet]||typeof packet.text!=='string'||!['encrypt','decrypt'].includes(packet.operation))throw Error('ozgeshifr файлының пішімі қате.');
+  current=packet.algorithm;$('alphabet').value=packet.alphabet;render();
+  for(const [name] of def().fields)$('field_'+name).value=typeof packet.settings?.[name]==='string'?packet.settings[name]:'';
+  $('mode').value=packet.operation;$('input').value=packet.text;showVisual();
+  $('status').textContent='Файл ашылды. Кілт енгізілмесе, оны толтырыңыз.';
+  $('workspace').scrollIntoView({behavior:'smooth'});
+ }catch(error){$('status').textContent=error.message;}
+ finally{$('import').value='';}
+};
+$('mail').onclick=()=>emailAction(()=>{
+ const recipient=emailAddress(),body=emailContent(),subject='ozgeshifr · '+def().name;
+ const link='mailto:'+encodeURIComponent(recipient)+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+ if(link.length>1800){$('emailStatus').textContent='Хат ұзын. .eml файлын сақтап, пошта қолданбасында ашыңыз немесе мәтінді хатқа көшіріңіз.';return;}
+ window.location.href=link;$('emailStatus').textContent='Пошта қолданбасындағы хатты тексеріп, «Жіберу» батырмасын басыңыз.';
+});
+$('eml').onclick=()=>emailAction(()=>{
+ const address=emailAddress(),subject=toBase64(new TextEncoder().encode('ozgeshifr · '+def().name));
+ const body=toBase64(new TextEncoder().encode(emailContent())).match(/.{1,76}/g).join('\r\n');
+ const message=['To: '+address,'Subject: =?UTF-8?B?'+subject+'?=','X-Unsent: 1','MIME-Version: 1.0','Content-Type: text/plain; charset=UTF-8','Content-Transfer-Encoding: base64','',body,''].join('\r\n');
+ saveFile('ozgeshifr-message.eml',message,'message/rfc822');
+ $('emailStatus').textContent='Хат файлы дайын. Пошта қолданбасында ашып, жіберіңіз.';
+});
+$('send').onclick=async()=>{
+ let address,message;
+ try{
+  address=emailAddress();message=emailContent();
+  if(!['service','template','publicKey'].every(id=>$(id).value.trim()))throw Error('Тікелей жіберу үшін EmailJS баптауындағы үш өрісті толтырыңыз.');
+ }catch(error){$('emailStatus').textContent=error.message;return;}
+ $('send').disabled=true;$('emailStatus').textContent='Пошта қызметіне жіберілуде…';
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),20000);
+ try{
+  const response=await fetch('https://api.emailjs.com/api/v1.0/email/send',{
+   method:'POST',headers:{'Content-Type':'application/json'},signal:controller.signal,
+   body:JSON.stringify({service_id:$('service').value.trim(),template_id:$('template').value.trim(),user_id:$('publicKey').value.trim(),template_params:{to_email:address,subject:'ozgeshifr · '+def().name,message}})
+  });
+  if(!response.ok)throw Error('EmailJS хатты қабылдамады ('+response.status+'). Қызметті, үлгіні және рұқсат етілген доменді тексеріңіз.');
+  $('emailStatus').textContent='EmailJS хатты қабылдады. Алушы «Кіріс» және «Спам» бумаларын тексерсін.';
+ }catch(error){
+  $('emailStatus').textContent=error.name==='AbortError'?'Жауап күту уақыты аяқталды. Жіберілген хаттарды тексеріңіз.':error instanceof TypeError?'Пошта қызметіне қосылу сәтсіз. Интернет пен EmailJS баптауын тексеріңіз.':error.message;
+ }finally{clearTimeout(timer);$('send').disabled=!snapshot;}
+};
+$('saveSettings').onclick=()=>{
+ try{
+  localStorage.setItem('ozgeshifr-emailjs',JSON.stringify(Object.fromEntries(['service','template','publicKey'].map(id=>[id,$(id).value.trim()]))));
+  $('settingsStatus').textContent='Баптау осы браузерде сақталды.';
+ }catch{$('settingsStatus').textContent='Браузер баптауды сақтауға рұқсат бермеді. Өрістерді осы сессияда қолдануға болады.';}
+};
+try{
+ const saved=JSON.parse(localStorage.getItem('ozgeshifr-emailjs')||'{}');
+ for(const id of ['service','template','publicKey'])if(typeof saved[id]==='string')$(id).value=saved[id];
+}catch{}
+render();
+
+</script></body></html>
